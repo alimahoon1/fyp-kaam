@@ -1846,3 +1846,56 @@ Ibrahim asked for FYP-II work to run in parallel with several Claude agents, wit
 - Decision: split train/test by shot (last shot(s) of video 1 + all of video 2 are test), classes car, bus, truck, motorcycle, rickshaw, van. Labelling is done by a cloud Claude session (pre-label on Kaggle, Claude reviews every frame); labels are "model-assisted, Claude-reviewed", and test numbers stay preliminary until a team member checks the test labels.
 - Limitation: about 2 minutes of footage from one place; 2-3 more continuous 2-3 minute clips from other junctions would make the result solid.
 - PLAN Phase 7 W2 is ready; the W2 prompt in `docs/workstreams/PROMPTS.md` was rewritten for these videos.
+
+## 50.23 W1: Lahore road network (cloud, 15 Nov 2026)
+
+- **Area (Ibrahim's choice):** Ferozpur Road at Ichhra, with WAPDA Hospital; bounding box S 31.514, W 74.313, N 31.531, E 74.333 (about 1.9 × 1.9 km). OSM extracted 15 Nov 2026 (`scenarios/lahore/osm/ichhra.raw.osm.xml.gz`, sha256 `6b83f676…6773`). © OpenStreetMap contributors, ODbL.
+- **Build:** `manzil/scenarios/osm.py` (filter, clip, netconvert with an urban type map, left-hand traffic, signal guessing, automatic cleanup). Command and checksums in `scenarios/lahore/network.json`; a rebuild reproduces the network (tested).
+- **Network:** `scenarios/lahore/lahore.net.xml`, 10 signalised junctions, 161 edges, 17 entries and 17 exits; 2–4 phases and 2–4 approaches per light. All 17 entries reach the hospital street (edge `25036926`, Fazal Elahi Road).
+- **Joined traffic lights** are now supported in `manzil/sim/network.py` (the `NotImplementedError` is gone), but off by default: joined lights have up to 10 approaches and 7 phases, more than the DQN layout allows (max 4/4).
+- **Demand:** `build_lahore_demand`, seeded Poisson, cars only; light 50, medium 100, heavy 125, uneven 150/30 veh/h per lane (calibrated on dev seeds 100–101).
+- **Validation (seed 0, 900 + 3,600 s):** 18 runs, 0 safety violations, 0 collisions. Adaptive mean waiting 30.1/31.5/53.5/28.9 s vs fixed-time 40.6/54.1/95.8/49.9 s (light/medium/heavy/uneven). The grid DQN does not transfer (150.7–399.2 s). Corridor missions (one seed): fixed-time 253 → 172 s, adaptive 221 → 166 s, DQN 847 → 252 s.
+- **Deviations from D2:** signals are guessed by netconvert (OSM has no signal tags here), so positions and programs are plausible, not surveyed, and this must be stated with every Lahore result; urban speeds 60/50/40 km/h; lights not joined; synthetic cars-only demand; fixed-time plan untuned.
+- **Follow-ups:** retrain the DQN and tune fixed-time/adaptive on Lahore; the max-red guard reached 104 s at S4/S5 for adaptive at 3–4-phase junctions (suggested fix in `docs/workstreams/W1.md`); team check of the 10 signal positions. Tests: `tests/test_w1_lahore.py` (20). Details: `results/fyp2/lahore_network/README.md`, `docs/workstreams/W1.md`.
+
+## 50.24 W2: Lahore six-class detector and counting (cloud, 16 Nov 2026)
+
+- **Data:** the two Lahore videos (Ichhra, Ferozepur Road, from the caption in video 1), 126 s + 12.5 s, 273 frames at ~2 fps. Split by camera segment with a 2 s guard (`data/lahore_video/split_manifest.csv`): train 134, val 14, test 97 (video 1 segments 3–4 + all of video 2), unused 28 (title caption).
+- **Labels:** model-assisted (fine-tuned YOLO11s, COCO YOLO11x, YOLO-World, a bootstrap 6-class model) and Claude-reviewed; 247 frames, 11,033 boxes; private Kaggle dataset `manzil-lahore-labels` (sha256 `38e2943b…3191`). **Test split preliminary until a team member checks it.** Far-field band unlabelled and greyed.
+- **Classes (deviation from D2's four, for Lahore traffic):** 0 car, 1 bus, 2 truck, 3 motorcycle, 4 rickshaw, 5 van.
+- **Model:** YOLO11s fine-tuned from the 4-class weights, image size 1280, replay of 300 old images, best epoch 12; weights in private dataset `manzil-lahore-weights` (sha256 `0bdad8c2…683cb`).
+- **Lahore test (97 frames):** mAP50 0.660, mAP50-95 0.566 (car 0.910, bus 0.567, truck 0.467, motorcycle 0.899, rickshaw 0.743, van 0.371). Old model on the same images (without rickshaw/van labels): 0.529 / 0.387. Video 2 (new viewpoint): 0.654, van 0.08.
+- **Forgetting:** UA-DETRAC test mAP50 0.799 → 0.740 (truck 0.555 → 0.419); COCO motorcycle 0.749 → 0.678.
+- **Counting (3 test segments, reference = reviewed labels linked at 2 fps):** MAE 2.3 vehicles per segment (new model), 8.7 (old model); ByteTrack on all frames 9.7 (over-counts motorcycles).
+- **Privacy:** plates in video 2 are readable at full resolution; no video 2 frames in the repo or report unless blurred.
+- **Caveat:** one location, about 2.3 min of footage, so this is a feasibility check, not a final accuracy figure. Ready-made Chapter 9/10 text is in `docs/workstreams/W2.md`. Details: `results/fyp2/vision_lahore/README.md`.
+
+## 50.25 W3: full evaluation protocol and DQN robustness (cloud, 15–16 Nov 2026)
+
+All on the synthetic 3×3 grid. Full tables: `results/fyp2/protocol/README.md`.
+- **Code:** held-out demand profiles `uneven_ew`, `tidal`, `peak` (`HELDOUT_PROFILES`, kept out of `PROFILES`); protocol runner `manzil/experiments/protocol.py` (any scenario folder, paired 95 % CIs, fairness metrics); multi-seed trainer `protocol_train.py` (base/fair); `protocol_corridor.py`. Tests: `tests/test_w3_protocol.py` (17).
+- **Decisions:** evaluation seeds 20–29 (seeds 0–4 were used for FYP-1 decisions); fixed-time on held-out profiles uses the best existing plan on dev seeds (this favours fixed-time; no east–west plan exists for `uneven_ew`, so the DQN gain there is inflated); the DQN is reported as the average of 3 training seeds (`dqn_avg3`).
+- **Models:** `models/dqn/grid3x3_base_s1`, `_base_s2`, `_fair_s0`, `_fair_s1`, `_fair_s2` (200 episodes, ~38 min CPU each).
+- **Protocol:** 560 runs (8 arms × 7 profiles × 10 seeds, 900 + 3,600 s), 0 failed, 0 violations, 0 collisions. DQN (3-model average) vs tuned fixed-time, mean travel time: light −10.4 %, medium −9.6 %, uneven −7.8 % (10/10 seeds); **heavy −3.8 %, CI crosses 0** (9/10); held out uneven_ew −26.7 %, tidal −11.3 %, peak −11.1 % (10/10). Adaptive: held-out −5 to −18 %; light +0.7 %, uneven +2.8 %.
+- **Training variance:** the models agree on 6 of 7 profiles; on heavy s0 −22.6 s, s1 −13.4 s, s2 +16.7 s (s2 near-gridlock on seed 29). The Phase 4 single-model heavy number (−10 %) is no longer the estimate.
+- **Fairness variant** (starvation term at 60 s): lower max red (light 78.9 → 68.7 s, uneven 77.2 → 69.2 s), no efficiency cost, heavy stable (−9.8 % [−13.6, −6.0]); max red still 59–79 s vs 30–55 s for fixed-time.
+- **Corridor v2 on new seeds 20–29** (120 runs, 0 violations, 0 red crossings): v2 vs off −34 to −55 % ambulance time (10/10 in all 4 settings); v2 vs v1 −6 to −8 s in 3 settings, not confirmed on fixed-time heavy (−1.1 s [−16.5, 14.3]).
+- **Deviation from §50.15:** v2 does have a measurable cost to ordinary traffic in heavy demand: fixed-time heavy +4.3 % network queue and +3.4 % mean waiting (CIs above 0); cross-street queueing +14 % (DQN) to +33 % (fixed-time) in the 600 s after dispatch.
+- **Open decision:** make a fairness model (`grid3x3_fair_s2`) the default DQN (this would change the Phase 4/5 reference numbers).
+
+## 50.26 W4: corridor completion (cloud, 15–16 Nov 2026)
+
+Synthetic grid, new seeds 10–19, paired against corridor v2; 470 runs, 0 safety violations, 0 red crossings. Details: `results/fyp2/corridor/README.md`; tests `tests/test_w4_corridor.py` (12).
+- **Downstream-capacity check** (D2 §5.6, `manzil/corridor/coordinator.py`): never fired in the main study; in a spillback stress case it hurt the ambulance (defer +7.0 s, flush +80.5 s, both +99.8 s). **Implemented, evaluated, not enabled.** Deviation from D2: the active bounds remain max priority 60 s and max-red monitoring.
+- **Bounded compensation in recovery** (Algorithm 2), `exit_clear` form (compensate only after the ambulance has left its exit edge, only after confirmed passage, never after a cancellation or timeout): no measurable ambulance cost (median 0 s), cross-street queueing −15.8 % (fixed-time heavy) and −5.4 % (DQN heavy). **Recommended ("corridor v3"), but off by default** so that Phase 3/5 and W3 results stay reproducible; switching is an open decision (best done together with the Lahore rerun).
+- **Sublane give-way** (rescue lane, bluelight device): 13 collisions in 40 runs, +5–12 % cross-street queueing. **Rejected**; the backlog item is closed.
+- **Measurement change:** the corridor is now stepped after arrival, so late recoveries are measured (affects only runs with the new code).
+
+## 50.27 W5: dashboard v2 and experiment store (cloud, 15 Nov 2026)
+
+- **Store** `manzil/store/`: SQLite behind the `ExperimentRepository` interface, with tables per the D2 data dictionary; importer for batch runs, live runs and tracking results. All committed results imported (1,575 runs, 56,130 metric samples, 895 missions, 24,645 priority events, no errors). `runs/manzil.sqlite` is a git-ignored derived index that can be rebuilt.
+- **Deviation from D2:** SQLite instead of PostgreSQL (one file, no server, works on the laptop and in the cloud); the interface keeps PostgreSQL possible.
+- **Features:** FR-18 comparison with paired CIs and comparability warnings (reproduces the Phase 2 and Phase 4 results exactly); FR-19 export (`python -m manzil.store export`, `POST /api/export`); FR-02 pause/resume; FR-16 warnings (stale, invalid, disconnected, fallback), each produced for real; G01 config validation; five screens G01–G05.
+- **Fallback demo** uses operator fault injection (`rl_loss`), labelled as such. G03 shows prepared UA-DETRAC results, labelled "recorded video, not live".
+- **Run steps:** `python -m manzil.api` builds `runs/manzil.sqlite` on first start; `python -m manzil.store import|summary|list|export`; screens at `http://127.0.0.1:8000/#/config` … `#/analytics`.
+- **Tests:** `tests/test_w5_store.py` (12), `tests/test_w5_api.py` (9); full suite 217 passed in the cloud after rebasing on W3 + W4. Screenshots and README: `results/fyp2/dashboard/`.

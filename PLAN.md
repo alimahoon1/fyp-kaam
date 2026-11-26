@@ -5,7 +5,7 @@ Before starting a task, set it to `in progress (Name)` and push. When finished, 
 
 ## Current stage
 
-Planning is finished (10 Nov 2026). **Phase 0 done. Phases 1–5 done; vision V.1–V.5 done (V.6 deferred).** Laptop demo check done 14 Nov (140 tests pass on the laptop, dashboard runs). Task 3.7 (corridor v2) done 14 Nov in the cloud: route-index bug fixed + 5 s emergency min-green truncation; Phase 3 corridor results and Phase 5 screenshots rerun. Report tasks 6.1–6.4 and the full template review (6.4b) done 15 Nov: report builds clean, 149 pages, dated 22 Nov 2026; edit guide in context §50.18. Next: team review of the PDF (FYP-II plan stays without owner names for now), then 6.5 demo script + presentation (done 15 Nov). **FYP-II:** W2 ready since 16 Nov (two Lahore videos on Kaggle); W3–W5 can start; W1 waits for the area choice. Coding phases 1–5 mostly run as Claude Code cloud sessions (claude.ai/code), with Ibrahim checking from the phone app. The vision track (V) can run in parallel at any time after Phase 0 step 0.4.
+Planning is finished (10 Nov 2026). **Phase 0 done. Phases 1–5 done; vision V.1–V.5 done (V.6 deferred).** Laptop demo check done 14 Nov (140 tests pass on the laptop, dashboard runs). Task 3.7 (corridor v2) done 14 Nov in the cloud: route-index bug fixed + 5 s emergency min-green truncation; Phase 3 corridor results and Phase 5 screenshots rerun. Report tasks 6.1–6.4 and the full template review (6.4b) done 15 Nov: report builds clean, 149 pages, dated 22 Nov 2026; edit guide in context §50.18. Next: team review of the PDF (FYP-II plan stays without owner names for now), then 6.5 demo script + presentation (done 15 Nov). **FYP-II (Phase 7):** W1–W5 done in the cloud 15–16 Nov and merged (context §50.23–50.27); PLAN/context updated from their notes 26 Nov. Open: W6 (can start), two team decisions and two team checks (see Open items); laptop test run of the merged `main` not yet done. Coding phases 1–5 mostly run as Claude Code cloud sessions (claude.ai/code), with Ibrahim checking from the phone app. The vision track (V) can run in parallel at any time after Phase 0 step 0.4.
 
 ## Deliverable III requirements (from the university)
 
@@ -138,12 +138,12 @@ Each workstream edits only the paths it owns and keeps its notes in `docs/workst
 
 | ID | Workstream | Status | Done when |
 |---|---|---|---|
-| W1 | Lahore road network (OSM, cleanup, joined signals, hospital routes) | todo (needs Lahore area + hospital from Ibrahim) | Network loads, all controllers run with 0 safety violations, README with map |
-| W2 | Lahore video (licensed clips only), model-assisted + Claude-reviewed labels, rickshaw/van classes, Lahore count error | ready: 2 videos on Kaggle (16 Nov), prompt updated; start a cloud session with the W2 prompt | SOURCES.md complete, labels/weights on Kaggle with sha256, real numbers with label status |
-| W3 | Full evaluation protocol (10 seeds, held-out demand), DQN training-seed variance, fairness variant, corridor v2 on new seeds | todo | Protocol tables with CIs in `results/fyp2/protocol/` |
-| W4 | Corridor completion: downstream check, recovery compensation, sublane give-way | todo | Comparison vs corridor v2 on new seeds in `results/fyp2/corridor/` |
-| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | todo | Screenshots of 5 screens, API tests pass |
-| W6 | Video-to-SUMO study | todo (after W1 + W2 merged) | Real numbers in `results/fyp2/video_sim/` |
+| W1 | Lahore road network (OSM, cleanup, joined signals, hospital routes) | done (cloud, 15 Nov): Ichhra / WAPDA Hospital, 10 guessed signals, joined TLS supported, all controllers 0 violations; `results/fyp2/lahore_network/`, context §50.23 | Network loads, all controllers run with 0 safety violations, README with map |
+| W2 | Lahore video (licensed clips only), model-assisted + Claude-reviewed labels, rickshaw/van classes, Lahore count error | done (cloud, 16 Nov): 6-class model (rickshaw, van) on 2 Lahore videos; Lahore test mAP50 0.660 (old 4-class 0.529); count MAE 2.3/segment; labels model-assisted + Claude-reviewed, **test preliminary until a team member checks it**; `results/fyp2/vision_lahore/`, context §50.24 | SOURCES.md complete, labels/weights on Kaggle with sha256, real numbers with label status |
+| W3 | Full evaluation protocol (10 seeds, held-out demand), DQN training-seed variance, fairness variant, corridor v2 on new seeds | done (cloud, 16 Nov): 560 protocol runs + 120 corridor runs, 0 violations; DQN 3-seed average beats fixed-time by 8–27 % except heavy −3.8 % (CI crosses 0); fairness variant stable; `results/fyp2/protocol/`, context §50.25 | Protocol tables with CIs in `results/fyp2/protocol/` |
+| W4 | Corridor completion: downstream check, recovery compensation, sublane give-way | done (cloud, 16 Nov): compensation `exit_clear` recommended (off by default); downstream check and sublane give-way rejected; 470 runs, 0 violations; `results/fyp2/corridor/`, context §50.26 | Comparison vs corridor v2 on new seeds in `results/fyp2/corridor/` |
+| W5 | Dashboard v2 (G01–G05) + SQLite store + pause (FR-02), warnings (FR-16), export (FR-19) | done (cloud, 15 Nov): G01–G05 + SQLite store (1,575 runs) + pause/FR-16/export; 217 tests pass (cloud); `results/fyp2/dashboard/`, context §50.27 | Screenshots of 5 screens, API tests pass |
+| W6 | Video-to-SUMO study | todo (W1 + W2 merged; can start) | Real numbers in `results/fyp2/video_sim/` |
 
 ## Session log
 
@@ -164,19 +164,31 @@ One line per session or cloud task, newest last: date, who/where, what changed, 
 | 15 Nov | Ibrahim + Claude (laptop) | FYP-II parallel setup: workstreams W1–W6 with file ownership, merge rules, video/label rules and prompts; Phase 7 added | `docs/workstreams/`, context §50.19 |
 | 15 Nov | Ibrahim + Claude (laptop) | Task 6.5: D3 slides (15) + demo script; D3 snapshot copy `fyp-kaam-D3` made outside the repo; pip cache purged (disk was full) | context §50.21 |
 | 16 Nov | Ibrahim + Claude (laptop) | W2 unblocked: 2 Lahore videos (Ferozpur Road, from a friend, use allowed) checked and recorded with sha256; W2 prompt rewritten for these videos (labelling by the cloud session) | `data/lahore_video/SOURCES.md`, `docs/workstreams/PROMPTS.md`, context §50.22 |
+| 15 Nov | cloud (W1) | Lahore network: Ichhra on Ferozpur Road, WAPDA Hospital; OSM extract + checksum, urban types, left-hand, signal + connectivity cleanup, joined TLS in network.py, Lahore demand, validation (18 runs, 0 safety violations) | `scenarios/lahore/`, `results/fyp2/lahore_network/`, `tests/test_w1_lahore.py` |
+| 15 Nov | cloud (W5) | Dashboard v2: G01–G05, SQLite experiment store (1,575 runs imported), FR-02 pause/resume, FR-16 warnings, FR-18 comparison, FR-19 export; 21 new tests, 217 pass | `results/fyp2/dashboard/`, `manzil/store/`, `docs/workstreams/W5.md` |
+| 15–16 Nov | cloud (W4) | Corridor completion: downstream check, recovery compensation, sublane give-way vs corridor v2 on seeds 10–19; 470 runs, 0 violations, 0 red crossings | `results/fyp2/corridor/`, `tests/test_w4_corridor.py` |
+| 16 Nov | cloud (W3) | Full protocol on grid: seeds 20–29, 3 held-out demand patterns, DQN 3 training seeds + fairness variant (560 runs, 0 violations); corridor v2 rerun on new seeds (120 runs) | `results/fyp2/protocol/`, `models/dqn/grid3x3_{base,fair}_s*` |
+| 16 Nov | cloud (W2) | Lahore frames, split by segment, model-assisted + Claude-reviewed labels (247 frames, 11,033 boxes), 6-class YOLO11s (rickshaw, van), Lahore test eval, forgetting check, line counting | `results/fyp2/vision_lahore/`, `kaggle/lahore_*/`, `manzil/perception/lahore_*.py` |
+| 26 Nov | Ibrahim + Claude (laptop) | Coordinator update: W1–W5 notes applied to PLAN (rows, log, backlog, open items) and context §50.23–50.27; team decisions and checks left as open items | this file, context §50.23–50.27 |
 
 ## FYP-2 backlog (goes into the Chapter 10 plan)
 
-- Lahore OSM network (area + hospital to choose), cleanup, validation; rerun all experiments on it
-- Full D2 protocol: 10 matched seeds, 900 s warm-up + 3,600 s measurement, held-out scenarios, CIs
-- Full five-screen dashboard (G01–G05) + database (SQLite/PostgreSQL behind a repository interface)
-- Rickshaw (and van) classes with labelled Lahore footage
+- Lahore OSM network: built (W1, Ichhra). Still to do: retrain the DQN and tune fixed-time/adaptive on Lahore, rerun the experiments there
+- Full D2 protocol: done on the grid (W3); still to run on Lahore
+- Full five-screen dashboard (G01–G05) + database: done (W5, SQLite)
+- Rickshaw and van classes: done on 2 videos (W2); more footage from 3–5 locations needed, van class weak
 - Video-to-SUMO integration study (camera counts feeding a simulated junction)
 - Optional: SUMO run-the-reds upper-bound comparison; observation-noise robustness study
-- Ordinary vehicles giving way to the ambulance (rescue lane) with SUMO's sublane model; the bluelight device without it caused gridlocks in task 3.7 (context §50.15)
+- Ordinary vehicles giving way (rescue lane, sublane model): tested in W4 and rejected (13 collisions in 40 runs)
 
 ## Open items
 
-- Lahore area + hospital (decide before FYP-2)
-- Who films the Lahore clips, and where
+- Decision (Ibrahim/team): make the fairness DQN (`models/dqn/grid3x3_fair_s2`) the default? Changes Phase 4/5 reference numbers (W3)
+- Decision (Ibrahim/team): make corridor compensation `exit_clear` the default ("corridor v3"), with Phase 3/5 rerun? Recommended together with the Lahore rerun (W4)
+- Team check: someone who knows Ichhra checks whether the 10 guessed signal positions S1–S10 are real (`results/fyp2/lahore_network/map.png`) (W1)
+- Team check: a team member checks the W2 Lahore test labels; until then Lahore detection numbers are preliminary
+- More Lahore footage: 3–5 more locations, 5–10 min each, fixed elevated camera (W2)
+- Small fix: `ruff check .` fails on `archive/` and `kaggle/` (pre-existing); add `extend-exclude` in `pyproject.toml`
+- Laptop run of the full test suite on the merged `main` (not yet done)
+- Report: cite "© OpenStreetMap contributors (ODbL)" with every Lahore figure
 - Chapter 8 (User Manual): decided 15 Nov to include a short one (done).
