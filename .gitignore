@@ -29,8 +29,8 @@ Desktop.ini
 texput.log
 
 # Report compilation and review artifacts
-Manzil_D2_Report/build/
-Manzil_D2_Report/tmp/
+Manzil_D3_Report/build/
+Manzil_D3_Report/tmp/
 tmp/
 _review_extracts/
 

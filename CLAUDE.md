@@ -25,7 +25,7 @@ Several team members work on this repo from **different machines, each with thei
 
 ## Parallel work (several agents or sessions)
 
-FYP-II work runs as parallel workstreams W1–W6. Before working on one, read `docs/workstreams/README.md`. Edit only the paths your workstream owns; never edit the shared files (`PLAN.md`, `Manzil_FYP_Context.md`, `CLAUDE.md`, root `README.md`, `pyproject.toml`, `scripts/cloud_setup.sh`, `.gitignore`, `Manzil_D2_Report/`) unless you are the coordinator or the task is not a workstream. Keep your notes in `docs/workstreams/W<n>.md`. Before merging: rebase on `origin/main`, ruff and the full pytest pass; merge one branch at a time. Prompts are in `docs/workstreams/PROMPTS.md`.
+FYP-II work runs as parallel workstreams W1–W6. Before working on one, read `docs/workstreams/README.md`. Edit only the paths your workstream owns; never edit the shared files (`PLAN.md`, `Manzil_FYP_Context.md`, `CLAUDE.md`, root `README.md`, `pyproject.toml`, `scripts/cloud_setup.sh`, `.gitignore`, `Manzil_D3_Report/`) unless you are the coordinator or the task is not a workstream. Keep your notes in `docs/workstreams/W<n>.md`. Before merging: rebase on `origin/main`, ruff and the full pytest pass; merge one branch at a time. Prompts are in `docs/workstreams/PROMPTS.md`.
 
 ## Environment notes
 
@@ -47,6 +47,6 @@ Ibrahim runs long coding tasks as Claude Code cloud sessions and follows them fr
 ## Repository map
 
 - `archive/prototype_v0/`: earlier non-SUMO prototype, **archived and not to be built on** (team decision, 9 Nov 2026). The new system is built from scratch around SUMO.
-- `Manzil_D2_Report/` + `FYPFast/`: LaTeX source of the reports (FAST template). Deliverable III builds on this.
+- `Manzil_D3_Report/` + `FYPFast/`: LaTeX source of the reports (FAST template). Deliverable III builds on this.
 - `presentation_output/`: final D2 slides.
 - `FYP Sample Reports/`: reference reports from earlier batches.

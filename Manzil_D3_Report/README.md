@@ -1,8 +1,8 @@
-# Manzil Deliverable 2 / Deliverable III Report
+# Manzil Deliverable III Report
 
-Since 15 Nov 2026 this source is the Deliverable III report (Chapters 1–10, dated 22 Nov 2026). The submitted D2 PDF at `../F26-104_Deliverable-2_Report.pdf` is unchanged, and git history holds the D2 source.
+This folder (`Manzil_D3_Report/`, called `Manzil_D2_Report/` until 26 Nov 2026) holds the LaTeX source of the Deliverable III report (Chapters 1–10, dated 22 Nov 2026), including the proofreading fixes listed in `D3_REPORT_FIXES.md`. The finished PDF is `../F26-104_Deliverable-3_Report.pdf`. The submitted D2 PDF at `../F26-104_Deliverable-2_Report.pdf` is unchanged, and git history holds the D2 source.
 
-This directory contains the editable LaTeX source for the FAST-NUCES Deliverable 2 report. The supplied university class and logos remain in `../FYPFast/` and are referenced without modifying the original template.
+This directory contains the editable LaTeX source of the report. The supplied university class and logos remain in `../FYPFast/` and are referenced without modifying the original template.
 
 ## Build
 
@@ -12,7 +12,7 @@ From PowerShell in this directory:
 .\build.ps1
 ```
 
-The build PDF is written to `build/main.pdf` (git-ignored). The submitted copy is kept at `../F26-104_Deliverable-2_Report.pdf`; copy the new build there after recompiling. For Overleaf, upload this directory together with `../FYPFast/`.
+The build writes `build/main.pdf` (git-ignored) and `build.ps1` copies it to `../F26-104_Deliverable-3_Report.pdf`, the file to submit and share. If you build by hand, copy it there yourself. For Overleaf, upload this directory together with `../FYPFast/`.
 
 If PowerShell stops on MiKTeX's "not checked for updates" notice, run the same pdflatex/bibtex steps from bash. The build requires MiKTeX with automatic package installation enabled, `pdflatex`, and `bibtex`. Run LaTeX, BibTeX, and two further LaTeX passes if compiling manually.
 

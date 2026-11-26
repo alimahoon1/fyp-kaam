@@ -27,5 +27,7 @@ finally {
     Pop-Location
 }
 
-Write-Host "Built: $(Join-Path $buildDir 'main.pdf')"
+$final = Join-Path (Split-Path $reportRoot -Parent) 'F26-104_Deliverable-3_Report.pdf'
+Copy-Item (Join-Path $buildDir 'main.pdf') $final -Force
+Write-Host "Built: $(Join-Path $buildDir 'main.pdf'), copied to $final"
 

@@ -5,7 +5,7 @@ FYP-II work is split into independent **workstreams** (W1–W6) so several Claud
 ## The three rules that prevent conflicts
 
 1. **File ownership.** A workstream edits only the paths it owns (table below). Need a change in someone else's path? Write the request in your own notes file under "Requests to other workstreams" and work around it; do not edit the file.
-2. **Shared files belong to the coordinator only:** `PLAN.md`, `Manzil_FYP_Context.md`, `CLAUDE.md`, root `README.md`, `pyproject.toml`, `scripts/cloud_setup.sh`, `Manzil_D2_Report/`, `.gitignore`. Workers put everything the coordinator must copy into those files (status, decisions, results, new dependencies) into their own `docs/workstreams/W<n>.md`.
+2. **Shared files belong to the coordinator only:** `PLAN.md`, `Manzil_FYP_Context.md`, `CLAUDE.md`, root `README.md`, `pyproject.toml`, `scripts/cloud_setup.sh`, `Manzil_D3_Report/`, `.gitignore`. Workers put everything the coordinator must copy into those files (status, decisions, results, new dependencies) into their own `docs/workstreams/W<n>.md`.
 3. **New files over edits.** Tests go in new files (`tests/test_w<n>_*.py`); results go in `results/fyp2/<workstream>/`; new code goes in new modules where possible.
 
 ## Ownership

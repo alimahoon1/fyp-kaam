@@ -23,7 +23,7 @@ docs/workstreams/README.md and Manzil_FYP_Context.md sections 49-50 first, and g
    prompt from docs/workstreams/PROMPTS.md (Option B section) unchanged. Run them in parallel.
 3. While they run, do not edit any file a workstream owns. You alone edit the shared files
    (PLAN.md, Manzil_FYP_Context.md, CLAUDE.md, README.md, pyproject.toml, scripts/cloud_setup.sh,
-   .gitignore, Manzil_D2_Report/).
+   .gitignore, Manzil_D3_Report/).
 4. When an agent finishes: check its docs/workstreams/W<n>.md, review its diff (it must touch
    only owned paths), rebase its branch on main, run ruff and the full pytest, then merge it.
    Merge one branch at a time and run the full pytest on main after each merge. Then copy its

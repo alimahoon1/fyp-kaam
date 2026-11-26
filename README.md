@@ -16,7 +16,7 @@ Manzil is a SUMO-based research prototype. It covers:
 | `CLAUDE.md` | Working rules for everyone (and their Claude sessions) |
 | `Manzil_FYP_Context.md` | Full project context; sections 49–50 hold the condensed spec and planning decisions |
 | `F26-104_Project-Proposal.pdf`, `F26-104_Deliverable-2_Report.pdf` | Approved proposal and Deliverable 2 report |
-| `Manzil_D2_Report/`, `FYPFast/` | LaTeX source of the reports |
+| `Manzil_D3_Report/`, `FYPFast/` | LaTeX source of the reports |
 | `archive/prototype_v0/` | Earlier non-SUMO prototype, kept for reference only; not part of the current system |
 | `manzil/` | The new Python package (being built from scratch around SUMO) |
 | `manzil/sim/` | `SimulationAdapter` (only code that touches SUMO), network reader, data contracts |

@@ -1119,12 +1119,12 @@ The next logical stage is implementation planning and execution.
 
 ## Completed artifacts
 
-- A complete Deliverable 2 LaTeX workspace has been created in `Manzil_D2_Report/` without modifying the original `FYPFast/` template or sample PDFs.
-- The compiled handoff PDF is `Manzil_Deliverable_2_Report.pdf` at repository root; the build copy is `Manzil_D2_Report/build/main.pdf`.
+- A complete Deliverable 2 LaTeX workspace has been created in `Manzil_D3_Report/` without modifying the original `FYPFast/` template or sample PDFs.
+- The compiled handoff PDF is `Manzil_Deliverable_2_Report.pdf` at repository root; the build copy is `Manzil_D3_Report/build/main.pdf`.
 - The report contains FAST front matter, Chapters 1--6, and the bibliography. Internal coverage and open-item appendices were removed from the submission document; unresolved work remains in this context file.
 - After the October 10 corrective review and the subsequent SRS/design alignment, the compiled report is 81 portrait A4 pages, including the intentional blank title-page verso created by the FAST book layout.
 - The LaTeX build completed with all citations and cross-references resolved.
-- Source organization and reproduction instructions are documented in `Manzil_D2_Report/README.md`; detailed checks are in `Manzil_D2_Report/REVIEW_NOTES.md`.
+- Source organization and reproduction instructions are documented in `Manzil_D3_Report/README.md`; detailed checks are in `Manzil_D3_Report/REVIEW_NOTES.md`.
 
 ## Report decisions now established
 
@@ -1200,7 +1200,7 @@ The next logical stage is implementation planning and execution.
 ## Final evidence status
 
 - The report remains a proposed Deliverable 2 design and evaluation plan because no implementation repository, trained model, experiment logs, measured metrics, or application screenshots were supplied.
-- The final build and packaging locations are recorded in `Manzil_D2_Report/REVIEW_NOTES.md` and `Manzil_D2_Report/README.md`.
+- The final build and packaging locations are recorded in `Manzil_D3_Report/REVIEW_NOTES.md` and `Manzil_D3_Report/README.md`.
 - Remaining factual confirmations are the exact network and map snapshot, video and annotation sources, selected tracker and final RL configuration, database and hardware, actual screenshots, faculty certificate requirement, official status of `F26-104`, and confirmation of the printed BS(CS) degree labels.
 
 ---
@@ -1719,7 +1719,7 @@ Cloud session. Everything below is from real SUMO runs; full tables and plots in
 
 ## 50.16 Report Chapters 1–6 updated for Deliverable III (task 6.1, 15 Nov 2026)
 
-Laptop session (Ibrahim + Claude). The D2 LaTeX in `Manzil_D2_Report/` was edited in place; the submitted D2 PDF stays unchanged at the repo root, and git keeps the D2 source.
+Laptop session (Ibrahim + Claude). The D2 LaTeX in `Manzil_D3_Report/` was edited in place; the submitted D2 PDF stays unchanged at the repo root, and git keeps the D2 source.
 
 - **D2 formatting feedback (from the evaluator):**
   - (1) The "Manzil implication" unnumbered headings on pp. 29–33 were the repeated bold column header of the literature longtable. All multi-page tables now carry a "(continued)" caption, and the risk register gained its missing repeated header.
@@ -1760,14 +1760,14 @@ Laptop session (Ibrahim + Claude). Build: 142 pages, 0 LaTeX errors, 0 overfull 
 **Chapters 1–6 trimmed:**
 - Removed: old 5.6.1 (corridor v2 → now in Ch 7.1 Green Corridor), old 5.9 deviation table (dropped; the facts are stated plainly in Ch 5/7 and the seed caveat in Ch 9), old 6.3.6 mapping table (→ Table 7.1), Table 2.1 objective status (→ Table 10.1), FR status column in Table 4.1 (→ traceability Table 7.20), dashboard screenshot Fig 4.8 (→ Ch 8), risk-outcome sentences in 4.10.
 - The extra "realized value" paragraphs in Ch 5 were cut to 1–3 sentences each. Wording such as "Deliverable 2 planned …", "FYP-I confirmed …", "deviation" was removed from Ch 1, 2, 5, 6.
-- `Manzil_D2_Report/D3_CHANGES.md` was deleted: the user asked not to present the update as a change list, and it was out of date after the trim. Git history keeps it.
+- `Manzil_D3_Report/D3_CHANGES.md` was deleted: the user asked not to present the update as a change list, and it was out of date after the trim. Git history keeps it.
 
 **New chapters (all numbers from `results/`, `models/dqn/grid3x3/`, context §50.4–50.15):**
 - Ch 7: implementation per module (Table 7.1 component → module, demand profiles, DQN settings, vision data splits); test suite table (17 files, 147 tests); 13 test-case tables TC-01..TC-13, each tied to named pytest tests and checked against the test code; test metrics; FR traceability (13 implemented, 6 partial, FR-16 planned; 17 of 20 FRs covered by a documented test case).
 - Ch 8: install/start, run, dispatch + close road, experiment commands; screenshots from `results/phase5/`.
 - Ch 9: detection, counting/queue, controller comparison, routing, corridor off/on, corridor variants, discussion, limits. The corridor v2 figures are called **development-stage estimates** (chosen on seeds 0–4); v1 (designed before those runs) already gave −34 % / −57 % on the same seeds.
 - Ch 10: conclusion, objective status, work completed, FYP-II plan (8 items, January–May 2027). Owners per item: Ibrahim decided (15 Nov) to leave the plan without names for now.
-- Figures copied to `Manzil_D2_Report/figures/results/` (sources: `results/phase3/`, `results/phase4/`, `results/phase5/`, `results/vision/`, `models/dqn/grid3x3/training_curve.png`).
+- Figures copied to `Manzil_D3_Report/figures/results/` (sources: `results/phase3/`, `results/phase4/`, `results/phase5/`, `results/vision/`, `models/dqn/grid3x3/training_curve.png`).
 
 ## 50.18 Full report review against the FAST template and samples (15 Nov 2026)
 
@@ -1795,8 +1795,8 @@ Laptop session (Ibrahim + Claude), on Ibrahim's request: check every formatting 
 
 ### How to edit the report later (maintenance guide)
 
-- **Files:** `Manzil_D2_Report/main.tex` (title page, date, declaration, abstract, executive summary, chapter list), `chapters/01_introduction.tex` … `10_conclusion.tex`, `references.bib`, figures in `figures/results/` (copies of files in `results/` and `models/dqn/grid3x3/`; README of the report folder lists sources).
-- **Build:** from bash in `Manzil_D2_Report/`: `pdflatex -output-directory=build main.tex`, copy `references.bib` into `build/`, `bibtex main` inside `build/`, then `pdflatex` twice. (`build.ps1` stops on MiKTeX's update notice in PowerShell.) Then run `..\.venv\Scripts\python check_report.py`; it must print "report checks passed".
+- **Files:** `Manzil_D3_Report/main.tex` (title page, date, declaration, abstract, executive summary, chapter list), `chapters/01_introduction.tex` … `10_conclusion.tex`, `references.bib`, figures in `figures/results/` (copies of files in `results/` and `models/dqn/grid3x3/`; README of the report folder lists sources).
+- **Build:** from bash in `Manzil_D3_Report/`: `pdflatex -output-directory=build main.tex`, copy `references.bib` into `build/`, `bibtex main` inside `build/`, then `pdflatex` twice. (`build.ps1` stops on MiKTeX's update notice in PowerShell.) Then run `..\.venv\Scripts\python check_report.py`; it must print "report checks passed".
 - **Numbers:** every number in Ch 7–10, the abstract and the executive summary comes from `results/*/README.md`, `results/*/summary.md`, `results/vision/tracking/mae_table.md`, `results/phase3/corridor_v2/key_table.md`, `models/dqn/grid3x3/` and context §50.4–50.15. If an experiment is rerun, update the README there first, then the report tables (Ch 9 tables 9.2–9.7, Ch 7 tables 7.2–7.4, abstract, executive summary, Ch 10.1). Test counts appear in Ch 6.7.6, Table 7.5, Table 7.19 and Ch 7.4.
 - **Test cases:** use the `\testcase{label}{caption}{ID}{UC/FR refs}{objective}{module}{pre-requisite}{steps}{comments}` macro defined at the start of the test-case part of Ch 7 (environment, version, date and assumptions are fixed inside the macro; change the date there when the suite is rerun for a new deliverable). Each step row is `n & description & \tcres{result. Passed}\\ \hline`. Keep Table 7.20 (traceability) in step with Table 4.1.
 - **Writing rules (Ibrahim, 15 Nov):** no new sections inside Ch 1–6, little extra text there; the report states the current facts and never says "changed", "deviation from D2" or "version 2" (deviations live only in this context file); implemented work in present tense, FYP-II work in future tense; real numbers only; the corridor 5 s result is always called a development-stage estimate (chosen on seeds 0–4).
@@ -1899,3 +1899,11 @@ Synthetic grid, new seeds 10–19, paired against corridor v2; 470 runs, 0 safet
 - **Fallback demo** uses operator fault injection (`rl_loss`), labelled as such. G03 shows prepared UA-DETRAC results, labelled "recorded video, not live".
 - **Run steps:** `python -m manzil.api` builds `runs/manzil.sqlite` on first start; `python -m manzil.store import|summary|list|export`; screens at `http://127.0.0.1:8000/#/config` … `#/analytics`.
 - **Tests:** `tests/test_w5_store.py` (12), `tests/test_w5_api.py` (9); full suite 217 passed in the cloud after rebasing on W3 + W4. Screenshots and README: `results/fyp2/dashboard/`.
+
+## 50.28 D3 proofreading fixes brought into fyp-kaam; report folder renamed (26 Nov 2026)
+
+- On 22 Nov 2026 Ali Mahoon made proofreading fixes to the Deliverable III report inside the snapshot `fyp-kaam-D3` (now its own GitHub repo `MIbrahimSalman/fyp-kaam-D3`, commit `17dccc5`), following the evaluator's formatting feedback. The fixes are listed in `Manzil_D3_Report/D3_REPORT_FIXES.md`: Table 8.1 commands, ER diagrams 4.8–4.11, corridor state diagram 6.6, sentences about the sample report removed, contradictions fixed (seeds, downstream check, storage, 4–14 % cross-street queueing, precision claim, WAPE wording), 3.2 subheadings renamed, DQN/YOLO defined in 1.3, and smaller wording and formatting.
+- The fyp-kaam report source was identical to the snapshot base (checked file by file), so the same diff was applied; every listed fix was checked in the source.
+- **Renamed:** `Manzil_D2_Report/` → `Manzil_D3_Report/` (all references updated). `build.ps1` now copies the build to `F26-104_Deliverable-3_Report.pdf` in the repo root, which is the file to submit and share. `Manzil_Deliverable_2_Report_Plan.md` and `F26-104_Deliverable-2_Report.pdf` keep their names because they are the D2 history.
+- **Build:** 149 pages, 0 LaTeX errors, 0 overfull boxes, 0 undefined references, `check_report.py` passes; text identical to Ali's PDF from 22 Nov.
+- Note: the report still describes FYP-I only; the FYP-II results (W1–W5, §50.23–50.27) are not in it, and some FYP-I statements (for example "downstream check not implemented", heavy DQN −10 %) are superseded by FYP-II work. Update when the FYP-II report is written.

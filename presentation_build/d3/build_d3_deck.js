@@ -8,7 +8,7 @@ const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("./apply_theme.js");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const FIG = path.join(ROOT, "Manzil_D2_Report", "figures", "results");
+const FIG = path.join(ROOT, "Manzil_D3_Report", "figures", "results");
 const OUT = path.join(ROOT, "presentation_output", "Manzil_D3_Presentation.pptx");
 
 // Colours of the report's figures: blue, teal (green signal), amber, red.
